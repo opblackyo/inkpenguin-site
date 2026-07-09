@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" role="img" aria-label="墨企鵝 ink penguin">
+  <defs>
+    <filter id="pk-ink" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="11" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+  <g filter="url(#pk-ink)">
+    
+    <path d="M100 16 C150 16 169 78 169 142 C169 214 141 252 100 252 C59 252 31 214 31 142 C31 78 50 16 100 16 Z" fill="#16130f"></path>
+    
+    <path d="M100 74 C127 74 139 116 139 160 C139 210 121 238 100 238 C79 238 61 210 61 160 C61 116 73 74 100 74 Z" fill="#f4efe4"></path>
+    
+    <path d="M35 118 C19 152 22 190 43 210 C31 178 32 146 44 118 Z" fill="#16130f"></path>
+    
+    <path d="M165 118 C181 152 178 190 157 210 C169 178 168 146 156 118 Z" fill="#16130f"></path>
+    
+    <circle cx="86" cy="112" r="4.4" fill="#16130f"></circle>
+    <circle cx="114" cy="112" r="4.4" fill="#16130f"></circle>
+    
+    <path d="M100 122 l11 9 l-11 9 l-11 -9 z" fill="#b5341f"></path>
+    
+    <path d="M78 244 c-6 4 -12 5 -17 3 c5 6 14 7 20 3 z" fill="#b08540"></path>
+    <path d="M122 244 c6 4 12 5 17 3 c-5 6 -14 7 -20 3 z" fill="#b08540"></path>
+  </g>
+</svg>

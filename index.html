@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InkPenguin · 墨企鵝 — 個人技術實驗室</title>
+<meta name="description" content="InkPenguin 墨企鵝 —— 一座安靜的個人技術實驗室。AI、量化研究、資安、軟體開發與個人作品。墨落之處，代碼生形。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('ink_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+</head>
+<body data-hero="b">
+
+<!-- ============ hidden svg defs: filters + reusable symbols ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="inkRough" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.013 0.019" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="inkSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <filter id="paperGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0 0.04  0 0 0 0.5 0"/>
+    </filter>
+
+    <!-- ink bleed for latin wordmark -->
+    <filter id="inkBleed" x="-8%" y="-18%" width="116%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- organic ink diffusion edge (for theme transition) -->
+    <filter id="inkEdge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- reusable side-profile penguin seal -->
+    <g id="seal-penguin">
+      <rect x="6" y="6" width="108" height="108" rx="12" fill="#b5341f"/>
+      <rect x="15" y="15" width="90" height="90" rx="7" fill="none" stroke="#f4efe4" stroke-width="2.4"/>
+      <g transform="translate(24,15) scale(0.63)">
+        <path d="M54 15 C74 11 87 25 85 43 C84 53 89 60 93 74 C101 95 96 120 79 128 C71 132 60 132 53 127 C45 121 43 108 43 96 C43 80 41 62 39 53 C38 47 35 43 31 40 L15 43 L32 35 C36 27 42 19 54 15 Z" fill="#f4efe4"/>
+        <circle cx="57" cy="32" r="2.8" fill="#b5341f"/>
+        <path d="M75 57 C83 73 83 94 73 108" fill="none" stroke="#b5341f" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="paper-overlay" aria-hidden="true">
+  <svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#paperGrain)"/></svg>
+</div>
+<div class="cursor-ink" aria-hidden="true"></div>
+
+<!-- ============ corner flourishes ============ -->
+<div class="corner corner--tr" aria-hidden="true">
+  <svg viewBox="0 0 240 240" preserveAspectRatio="xMaxYMin meet">
+    <g filter="url(#inkRough)">
+      <path d="M250 -8 C205 22 178 55 158 100 C140 140 130 185 126 232" fill="none" style="stroke:var(--ink-wash)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M196 44 C176 44 160 54 150 74" fill="none" style="stroke:var(--ink-wash)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M168 104 C150 106 138 118 132 138" fill="none" style="stroke:var(--ink-wash)" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g fill="#b5341f">
+      <g><circle cx="150" cy="72" r="5"/><circle cx="141" cy="77" r="5"/><circle cx="143" cy="87" r="5"/><circle cx="154" cy="88" r="5"/><circle cx="159" cy="77" r="5"/><circle cx="150" cy="80" r="2.4" fill="#b08540"/></g>
+      <g><circle cx="132" cy="140" r="4.2"/><circle cx="125" cy="144" r="4.2"/><circle cx="127" cy="152" r="4.2"/><circle cx="135" cy="152" r="4.2"/><circle cx="139" cy="144" r="4.2"/><circle cx="132" cy="147" r="2" fill="#b08540"/></g>
+    </g>
+  </svg>
+</div>
+<div class="corner corner--bl" aria-hidden="true">
+  <svg viewBox="0 0 220 260" preserveAspectRatio="xMinYMax meet">
+    <g filter="url(#inkRough)" fill="none" style="stroke:var(--ink-wash)" stroke-linecap="round">
+      <path d="M54 270 C50 200 52 150 58 96" stroke-width="6.5"/>
+      <path d="M92 270 C92 214 90 168 86 120" stroke-width="4.6"/>
+      <path d="M22 270 C22 234 24 206 30 176" stroke-width="3.4"/>
+      <path d="M50 150 L66 146 M52 118 L68 115 M56 200 L70 197" stroke-width="2"/>
+      <path d="M84 168 L98 164 M86 136 L100 133" stroke-width="1.6"/>
+    </g>
+    <g style="fill:var(--ink-wash)">
+      <path d="M58 96 C40 78 22 70 4 70 C22 78 36 90 46 106 Z"/>
+      <path d="M58 96 C74 76 92 66 112 64 C94 74 80 88 70 106 Z"/>
+      <path d="M86 120 C104 104 122 98 140 98 C122 106 108 118 98 134 Z"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ nav ============ -->
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="InkPenguin 墨企鵝">
+    <span class="brand__seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120" class="mini-seal"><g filter="url(#inkRough)"><use href="#seal-penguin"/></g></svg>
+    </span>
+    <span class="brand__word">
+      <span class="brand__cn">墨企鵝</span>
+      <span class="brand__en">InkPenguin</span>
+    </span>
+  </a>
+
+  <nav class="nav__links" aria-label="主導覽">
+    <a href="#works"><span>作品</span><i>Works</i></a>
+    <a href="#research"><span>研究方向</span><i>Research</i></a>
+    <a href="#about"><span>關於</span><i>About</i></a>
+    <a href="#" data-soon><span>筆記</span><i>Blog</i></a>
+    <a href="#contact"><span>聯絡</span><i>Contact</i></a>
+    <a href="https://github.com/opblackyo" target="_blank" rel="noopener" class="nav__gh"><span>GitHub</span><i>↗</i></a>
+    <button class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="深色 / 淺色">墨</button>
+  </nav>
+
+  <button class="nav__toggle" aria-label="開啟選單"><span></span><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" aria-hidden="true">
+  <a href="#works">作品 Works</a>
+  <a href="#research">研究方向 Research</a>
+  <a href="#about">關於 About</a>
+  <a href="#" data-soon>筆記 Blog</a>
+  <a href="#contact">聯絡 Contact</a>
+  <a href="https://github.com/opblackyo" target="_blank" rel="noopener">GitHub ↗</a>
+  <button class="theme-toggle" id="themeToggleMobile" aria-label="切換深色模式">墨 / 金</button>
+</div>
+
+<main>
+
+<!-- ============ HERO A — 留白中軸 · 潑墨 ============ -->
+<section class="hero heroA" data-variant="a" aria-label="Hero 版面 A">
+  <div class="hero-splash heroA-splash" aria-hidden="true">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
+      <g filter="url(#inkSoft)" style="fill:var(--ink-wash)" opacity="0.9">
+        <path d="M300 90 C420 90 470 210 470 320 C470 470 400 520 300 520 C200 520 130 470 130 320 C130 210 180 90 300 90 Z" opacity="0.12"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="heroA-grid">
+    <div class="heroA-mark reveal">
+      <figure class="ink-portrait ink-portrait--lg">
+        <img src="assets/penguin-ink-soft.png" alt="墨企鵝 — 水墨側面企鵝">
+      </figure>
+      <span class="heroA-stamp seal-stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><use href="#mini-seal-ref"/></svg>
+      </span>
+    </div>
+
+    <div class="heroA-copy">
+      <p class="kicker reveal">個人技術實驗室 · PERSONAL TECH LAB</p>
+      <h1 class="heroA-title reveal" aria-label="墨落之處，代碼生形">
+        <span>墨落之處</span><span>代碼生形</span>
+      </h1>
+      <p class="heroA-en reveal">Where ink falls, code takes form.</p>
+      <div class="hero-cta reveal">
+        <a href="#works" class="btn btn--ink">查看作品 <i>→</i></a>
+        <a href="https://github.com/opblackyo" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO B — 橫向敘事 · 卷軸 ============ -->
+<section class="hero heroB" data-variant="b" aria-label="Hero 版面 B">
+  <div class="heroB-grid">
+    <div class="heroB-copy">
+      <p class="kicker reveal">個人技術實驗室 · PERSONAL TECHNICAL LABORATORY</p>
+      <h1 class="heroB-wordmark reveal">
+        <span class="heroB-en">InkPenguin</span>
+        <span class="heroB-cn"><i>墨</i><i>企</i><i>鵝</i></span>
+      </h1>
+      <p class="heroB-tagline reveal">墨落之處，代碼生形。</p>
+      <p class="heroB-intro reveal">在 AI、量化研究、資安與軟體開發之間游走，把每一次探索當作一次落筆 —— 這裡是我記錄思考、實驗與創作的地方。</p>
+      <div class="hero-cta reveal">
+        <a href="#works" class="btn btn--ink">查看作品 <i>→</i></a>
+        <a href="https://github.com/opblackyo" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="heroB-art reveal">
+      <svg class="ink-splash ink-splash--hero" viewBox="0 0 600 600" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <g filter="url(#inkSoft)">
+          <path d="M300 120 C400 110 470 190 468 300 C466 410 400 480 300 486 C205 492 150 430 138 330 C126 226 200 130 300 120 Z" fill="#16130f" opacity="0.1"/>
+          <path d="M360 250 C420 250 452 300 448 356 C444 412 404 448 356 452 C312 456 286 420 288 372 C290 300 320 250 360 250 Z" fill="#16130f" opacity="0.08"/>
+        </g>
+      </svg>
+      <figure class="ink-portrait ink-portrait--art">
+        <img src="assets/penguin-ink-soft.png" alt="墨企鵝 — 水墨側面企鵝">
+      </figure>
+      <span class="heroB-stamp seal-stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#mini-seal-ref"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- reusable seal symbol target -->
+<svg width="0" height="0" aria-hidden="true"><defs><g id="mini-seal-ref"><g filter="url(#inkRough)"><use href="#seal-penguin"/></g></g></defs></svg>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="section-head reveal">
+    <span class="section-idx">壹</span>
+    <span class="section-kicker">關於 · ABOUT</span>
+  </div>
+  <div class="about-grid">
+    <h2 class="about-title reveal">一座安靜的<br>個人技術實驗室</h2>
+    <div class="about-body reveal">
+      <p>InkPenguin ／ 墨企鵝 是我的個人技術品牌 —— 不是公司，而是一處長期記錄思考、實驗與創作的空間。</p>
+      <p>我把技術當作書寫：在 AI、量化研究、資訊安全與軟體開發之間游走，讓每一次探索都像一次落筆，留下墨痕，也留下白。</p>
+      <p class="about-sign">克制、理性，帶一點筆意。</p>
+    </div>
+  </div>
+</section>
+
+<div class="brush-divider reveal" aria-hidden="true">
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="brush-line" d="M20 22 C300 10 520 30 760 18 C960 8 1080 26 1180 20" fill="none" stroke="#16130f" stroke-width="3" stroke-linecap="round" filter="url(#inkRough)"/></svg>
+</div>
+
+<!-- ============ RESEARCH ============ -->
+<section class="section research" id="research">
+  <div class="section-head reveal">
+    <span class="section-idx">貳</span>
+    <span class="section-kicker">研究方向 · RESEARCH</span>
+  </div>
+  <ul class="research-list">
+    <li class="research-item reveal"><span class="ri-num">01</span><span class="ri-cn">人工智慧</span><span class="ri-en">AI · Applied Machine Learning</span></li>
+    <li class="research-item reveal"><span class="ri-num">02</span><span class="ri-cn">量化研究</span><span class="ri-en">Quantitative Research · Market Microstructure</span></li>
+    <li class="research-item reveal"><span class="ri-num">03</span><span class="ri-cn">資訊安全</span><span class="ri-en">Security · Analysis & Reports</span></li>
+    <li class="research-item reveal"><span class="ri-num">04</span><span class="ri-cn">軟體開發</span><span class="ri-en">Software Engineering · Tools & Systems</span></li>
+    <li class="research-item reveal"><span class="ri-num">05</span><span class="ri-cn">學習紀錄</span><span class="ri-en">Learning Archive · CS · Math · English</span></li>
+    <li class="research-item reveal"><span class="ri-num">06</span><span class="ri-cn">個人作品</span><span class="ri-en">Creative & Interactive Works</span></li>
+  </ul>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section class="section works" id="works">
+  <div class="section-head reveal">
+    <span class="section-idx">參</span>
+    <span class="section-kicker">作品 · WORKS</span>
+  </div>
+  <div class="works-grid">
+    <a class="work-card reveal" href="#">
+      <div class="wc-ink" aria-hidden="true"></div>
+      <span class="wc-idx">壹</span>
+      <h3 class="wc-title">AI-assisted Quant Research</h3>
+      <p class="wc-cn">量化研究筆記</p>
+      <p class="wc-desc">記錄 AI 輔助的量化研究流程、驗證方法與市場微結構筆記。</p>
+      <span class="wc-tag">Research Log</span>
+    </a>
+    <a class="work-card reveal" href="#">
+      <div class="wc-ink" aria-hidden="true"></div>
+      <span class="wc-idx">貳</span>
+      <h3 class="wc-title">Security Notes &amp; Reports</h3>
+      <p class="wc-cn">資安筆記與報告</p>
+      <p class="wc-desc">資安學習筆記、評估報告、封包分析與實驗室記錄。</p>
+      <span class="wc-tag">Security</span>
+    </a>
+    <a class="work-card reveal" href="#">
+      <div class="wc-ink" aria-hidden="true"></div>
+      <span class="wc-idx">參</span>
+      <h3 class="wc-title">Software Projects</h3>
+      <p class="wc-cn">軟體專案</p>
+      <p class="wc-desc">精選程式專案、工具、機器人與各式技術實驗。</p>
+      <span class="wc-tag">Engineering</span>
+    </a>
+    <a class="work-card reveal" href="#">
+      <div class="wc-ink" aria-hidden="true"></div>
+      <span class="wc-idx">肆</span>
+      <h3 class="wc-title">Learning Archive</h3>
+      <p class="wc-cn">學習庫</p>
+      <p class="wc-desc">計算機科學、數學、英文與大學課程的整理筆記。</p>
+      <span class="wc-tag">Notes</span>
+    </a>
+    <a class="work-card reveal work-card--wide" href="#">
+      <div class="wc-ink" aria-hidden="true"></div>
+      <span class="wc-idx">伍</span>
+      <h3 class="wc-title">Interactive Experiments</h3>
+      <p class="wc-cn">互動實驗</p>
+      <p class="wc-desc">網頁、遊戲、UI 與創意編程的小型實驗場。</p>
+      <span class="wc-tag">Playground</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <svg class="ink-splash ink-splash--contact" viewBox="0 0 600 600" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+    <g filter="url(#inkSoft)">
+      <path d="M300 130 C405 120 466 200 466 305 C466 415 398 476 300 482 C206 488 148 424 138 322 C128 222 198 140 300 130 Z" fill="#16130f" opacity="0.1"/>
+    </g>
+  </svg>
+  <div class="contact-inner">
+    <p class="kicker reveal">聯絡 · CONTACT</p>
+    <h2 class="contact-title reveal">一起把想法，<br>落成代碼。</h2>
+    <p class="contact-en reveal">Let’s turn ideas into code.</p>
+    <div class="contact-links reveal">
+      <a href="https://github.com/opblackyo" target="_blank" rel="noopener"><span>GitHub</span><i>github.com/opblackyo</i></a>
+      <a href="/cdn-cgi/l/email-protection#41222e2f3520223501282f2a31242f2634282f6f222e2c"><span>Email</span><i><span class="__cf_email__" data-cfemail="53303c3d27323027133a3d3823363d34263a3d7d303c3e">[email&#160;protected]</span></i></a>
+      <a href="https://inkpenguin.com" target="_blank" rel="noopener"><span>Website</span><i>inkpenguin.com</i></a>
+    </div>
+    <div class="contact-seal seal-stamp" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><use href="#mini-seal-ref"/></svg>
+      <span class="contact-seal-cn">墨企鵝印</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-top">
+    <span class="footer-brand"><span class="fb-cn">墨企鵝</span><span class="fb-en">InkPenguin</span></span>
+    <nav class="footer-nav" aria-label="頁尾導覽">
+      <a href="#works">作品</a><a href="#research">研究方向</a><a href="#about">關於</a><a href="#contact">聯絡</a>
+      <a href="https://github.com/opblackyo" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="footer-egg" title="🐧">
+    <span class="egg-seal" aria-hidden="true">印</span>
+    <span class="egg-text">大江東去，浪淘盡，千古咕咕嘎嘎</span>
+  </div>
+  <p class="footer-meta">© 2026 InkPenguin · 墨企鵝　—　墨落之處，代碼生形</p>
+</footer>
+
+<!-- ============ hero switcher ============ -->
+<div class="hero-switch" role="group" aria-label="Hero 版面切換">
+  <span class="hs-label">Hero 版面</span>
+  <button data-set="a">甲 · A</button>
+  <button data-set="b" class="is-active">乙 · B</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js"></script>
+</body>
+</html>
