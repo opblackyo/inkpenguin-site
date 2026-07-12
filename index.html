@@ -8,13 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-tc-webfont@1.2.0/style.css">
+<link rel="preload" href="assets/fonts/wang-hanzong-xingshu-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cns-shuowen-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
 <script>(function(){try{var t=localStorage.getItem('ink_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 </head>
-<body data-hero="b">
+<body>
 
 <!-- ============ hidden svg defs: filters + reusable symbols ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -43,6 +45,13 @@
     <filter id="inkEdge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="3" seed="7" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- dense, feathered diffusion used by interactive ink blooms -->
+    <filter id="inkBloom" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.027" numOctaves="4" seed="19" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+      <feGaussianBlur in="warped" stdDeviation="0.45"/>
     </filter>
 
     <!-- reusable side-profile penguin seal -->
@@ -131,42 +140,8 @@
 
 <main>
 
-<!-- ============ HERO A — 留白中軸 · 潑墨 ============ -->
-<section class="hero heroA" data-variant="a" aria-label="Hero 版面 A">
-  <div class="hero-splash heroA-splash" aria-hidden="true">
-    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet">
-      <g filter="url(#inkSoft)" style="fill:var(--ink-wash)" opacity="0.9">
-        <path d="M300 90 C420 90 470 210 470 320 C470 470 400 520 300 520 C200 520 130 470 130 320 C130 210 180 90 300 90 Z" opacity="0.12"/>
-      </g>
-    </svg>
-  </div>
-
-  <div class="heroA-grid">
-    <div class="heroA-mark reveal">
-      <figure class="ink-portrait ink-portrait--lg">
-        <img src="assets/penguin-ink-soft.png" alt="墨企鵝 — 水墨側面企鵝">
-      </figure>
-      <span class="heroA-stamp seal-stamp" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><use href="#mini-seal-ref"/></svg>
-      </span>
-    </div>
-
-    <div class="heroA-copy">
-      <p class="kicker reveal">個人技術實驗室 · PERSONAL TECH LAB</p>
-      <h1 class="heroA-title reveal" aria-label="墨落之處，代碼生形">
-        <span>墨落之處</span><span>代碼生形</span>
-      </h1>
-      <p class="heroA-en reveal">Where ink falls, code takes form.</p>
-      <div class="hero-cta reveal">
-        <a href="#works" class="btn btn--ink">查看作品 <i>→</i></a>
-        <a href="https://github.com/opblackyo" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HERO B — 橫向敘事 · 卷軸 ============ -->
-<section class="hero heroB" data-variant="b" aria-label="Hero 版面 B">
+<!-- ============ HERO — 橫向敘事 · 卷軸 ============ -->
+<section class="hero heroB" aria-label="InkPenguin 品牌介紹">
   <div class="heroB-grid">
     <div class="heroB-copy">
       <p class="kicker reveal">個人技術實驗室 · PERSONAL TECHNICAL LABORATORY</p>
@@ -299,7 +274,7 @@
     <p class="contact-en reveal">Let’s turn ideas into code.</p>
     <div class="contact-links reveal">
       <a href="https://github.com/opblackyo" target="_blank" rel="noopener"><span>GitHub</span><i>github.com/opblackyo</i></a>
-      <a href="/cdn-cgi/l/email-protection#41222e2f3520223501282f2a31242f2634282f6f222e2c"><span>Email</span><i><span class="__cf_email__" data-cfemail="53303c3d27323027133a3d3823363d34263a3d7d303c3e">[email&#160;protected]</span></i></a>
+      <a href="mailto:contact@inkpenguin.com"><span>Email</span><i>contact@inkpenguin.com</i></a>
       <a href="https://inkpenguin.com" target="_blank" rel="noopener"><span>Website</span><i>inkpenguin.com</i></a>
     </div>
     <div class="contact-seal seal-stamp" aria-hidden="true">
@@ -325,15 +300,9 @@
     <span class="egg-text">大江東去，浪淘盡，千古咕咕嘎嘎</span>
   </div>
   <p class="footer-meta">© 2026 InkPenguin · 墨企鵝　—　墨落之處，代碼生形</p>
+  <p class="footer-credit">展示字型：王漢宗中行書繁、<a href="https://www.cns11643.gov.tw/downloadList.jsp?ID=2&amp;ID2=20" target="_blank" rel="noopener">全字庫說文解字</a></p>
 </footer>
 
-<!-- ============ hero switcher ============ -->
-<div class="hero-switch" role="group" aria-label="Hero 版面切換">
-  <span class="hs-label">Hero 版面</span>
-  <button data-set="a">甲 · A</button>
-  <button data-set="b" class="is-active">乙 · B</button>
-</div>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
