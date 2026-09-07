@@ -17,6 +17,7 @@
 <script>(function(){try{var t=localStorage.getItem('ink_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳至主要內容</a>
 
 <!-- ============ hidden svg defs: filters + reusable symbols ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -67,9 +68,7 @@
   </defs>
 </svg>
 
-<div class="paper-overlay" aria-hidden="true">
-  <svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#paperGrain)"/></svg>
-</div>
+<div class="paper-overlay" aria-hidden="true"></div>
 <div class="cursor-ink" aria-hidden="true"></div>
 
 <!-- ============ corner flourishes ============ -->
@@ -122,13 +121,15 @@
     <a href="#" data-soon><span>筆記</span><i>Blog</i></a>
     <a href="#contact"><span>聯絡</span><i>Contact</i></a>
     <a href="https://github.com/opblackyo" target="_blank" rel="noopener" class="nav__gh"><span>GitHub</span><i>↗</i></a>
-    <button class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="深色 / 淺色">墨</button>
   </nav>
 
-  <button class="nav__toggle" aria-label="開啟選單"><span></span><span></span><span></span></button>
+  <div class="nav__actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="深色 / 淺色">墨</button>
+    <button class="nav__toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
 </header>
 
-<div class="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
   <a href="#works">作品 Works</a>
   <a href="#research">研究方向 Research</a>
   <a href="#about">關於 About</a>
@@ -138,7 +139,7 @@
   <button class="theme-toggle" id="themeToggleMobile" aria-label="切換深色模式">墨 / 金</button>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ============ HERO — 橫向敘事 · 卷軸 ============ -->
 <section class="hero heroB" aria-label="InkPenguin 品牌介紹">
@@ -165,7 +166,7 @@
         </g>
       </svg>
       <figure class="ink-portrait ink-portrait--art">
-        <img src="assets/penguin-ink-soft.png" alt="墨企鵝 — 水墨側面企鵝">
+        <img src="assets/penguin-ink-soft.png" alt="墨企鵝 — 水墨側面企鵝" width="489" height="489" fetchpriority="high" decoding="async">
       </figure>
       <span class="heroB-stamp seal-stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#mini-seal-ref"/></svg></span>
     </div>
@@ -182,7 +183,7 @@
     <span class="section-kicker">關於 · ABOUT</span>
   </div>
   <div class="about-grid">
-    <h2 class="about-title reveal">一座安靜的<br>個人技術實驗室</h2>
+    <h2 class="about-title reveal"><span>一座安靜的</span><span>個人技術實驗室</span></h2>
     <div class="about-body reveal">
       <p>InkPenguin ／ 墨企鵝 是我的個人技術品牌 —— 不是公司，而是一處長期記錄思考、實驗與創作的空間。</p>
       <p>我把技術當作書寫：在 AI、量化研究、資訊安全與軟體開發之間游走，讓每一次探索都像一次落筆，留下墨痕，也留下白。</p>
@@ -303,6 +304,7 @@
   <p class="footer-credit">展示字型：王漢宗中行書繁、<a href="https://www.cns11643.gov.tw/downloadList.jsp?ID=2&amp;ID2=20" target="_blank" rel="noopener">全字庫說文解字</a></p>
 </footer>
 
-<script src="script.js"></script>
+<div class="site-status" role="status" aria-live="polite"></div>
+<script type="module" src="script.js"></script>
 </body>
 </html>
