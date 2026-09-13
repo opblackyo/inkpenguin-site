@@ -1,6 +1,6 @@
 import { createInkField, clamp, createInkRenderer } from './ink-field.js';
 
-const surfaceSelector = '.nav, .brand__word > *, .nav__links a, .nav__actions, .heroB-copy > :not(.heroB-wordmark):not(.heroB-tagline):not(.heroB-intro), .ink-letter, .section-head, .about-body p, .research-item, .work-card, .contact-inner > :not(.contact-title), .footer > *, .corner--tr';
+const surfaceSelector = '.nav, .brand__word > *, .nav__links a, .nav__actions, .heroB-copy > :not(.heroB-wordmark):not(.heroB-tagline):not(.heroB-intro), .ink-letter, .section-head, .about-body p, .research-item, .work-card, .contact-inner > :not(.contact-title), .footer > *, .corner--tr, .project-heading, .catalog-tools, .catalog-result, .project-note, .project-body section, .project-meta, .project-related, .project-breadcrumb';
 
 export function initTheme() {
   const root = document.documentElement;
@@ -71,6 +71,8 @@ export function initTheme() {
       active.surfaces.forEach(({ element }) => element.removeAttribute('data-ink-theme'));
       active.portraitLayer?.remove();
       active.maskSVG?.remove();
+      active.portrait?.removeAttribute('data-ink-theme');
+      if (active.portrait) active.portrait.style.transition = '';
     }
     canvas.hidden = true;
     active = null;
@@ -97,6 +99,9 @@ export function initTheme() {
       active.portraitRect = active.portrait.getBoundingClientRect();
       active.mask.setAttribute('width', active.portraitRect.width + 24);
       active.mask.setAttribute('height', active.portraitRect.height + 24);
+      const rect = active.portraitRect;
+      active.portraitReach = Math.max(...[[rect.left, rect.top], [rect.right, rect.top], [rect.left, rect.bottom], [rect.right, rect.bottom]]
+        .map(([x, y]) => active.field.distance(x, y))) + active.field.feather;
     }
     geometryDirty = false;
   }
@@ -117,7 +122,19 @@ export function initTheme() {
     });
     if (active.portraitLayer) {
       const rect = active.portraitRect;
-      if (rect.bottom > 0 && rect.top < innerHeight) {
+      if (radius >= active.portraitReach) {
+        active.portraitLayer.style.maskImage = 'none';
+        if (!active.portraitComplete) {
+          // The copy and original cast different shadows. Hand back while the
+          // ink is still travelling, then fade out the duplicate, not at cleanup.
+          active.portrait.style.transition = 'box-shadow 180ms ease-out';
+          active.portrait.dataset.inkTheme = target;
+          active.portraitLayer.style.transition = 'opacity 180ms ease-out';
+          active.portraitLayer.style.opacity = '0';
+          active.portraitComplete = true;
+        }
+      } else if (rect.bottom > 0 && rect.top < innerHeight) {
+        active.portraitLayer.style.maskImage = 'url(#portrait-ink-mask)';
         const points = field.points(radius);
         active.maskPath.setAttribute('d', points.map((point, i) => `${i ? 'L' : 'M'}${(point.x - rect.left + 12).toFixed(1)},${(point.y - rect.top + 12).toFixed(1)}`).join('') + 'Z');
         active.maskBlur.setAttribute('stdDeviation', (field.feather * 0.24).toFixed(1));
@@ -169,9 +186,17 @@ export function initTheme() {
     active = { target, from: mode(), start: performance.now(), width: 0, height: 0, portrait, portraitLayer, maskSVG, maskPath, maskBlur, mask,
       surfaces: [...document.querySelectorAll(surfaceSelector)].map(element => ({ element })),
     };
+    // Commit the real page theme before the animation. Freeze only the surfaces
+    // following the front. Unlisted decorations must not jump at cleanup.
+    active.surfaces.forEach(({ element }) => { element.dataset.inkTheme = active.from; });
+    if (portrait) portrait.dataset.inkTheme = active.from;
+    root.dataset.theme = target;
+    measure();
+    renderer.draw(active.field, 0, target);
+    active.start = performance.now();
     root.classList.add('theme-ink-active');
     canvas.hidden = false;
-    geometryDirty = true;
+    geometryDirty = false;
     updateButtons(target);
     frame = requestAnimationFrame(draw);
   }

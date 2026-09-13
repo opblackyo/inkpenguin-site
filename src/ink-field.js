@@ -122,7 +122,10 @@ export function createInkRenderer(canvas) {
         vec3 ink=mix(vec3(19.,17.,16.)/255.,vec3(.32,.29,.25),wet*.65);
         vec3 white=mix(vec3(244.,239.,228.)/255.,vec3(.72,.68,.60),wet*.23);
         vec3 pigment=mix(ink,white,direction);
-        gl_FragColor=vec4(pigment*alpha,alpha);
+        // An opaque old-to-new background keeps the live page interactive while
+        // its real theme is already committed. Cleanup cannot reveal old colors.
+        vec3 previous=mix(vec3(244.,239.,228.)/255.,vec3(19.,17.,16.)/255.,direction);
+        gl_FragColor=vec4(mix(previous,pigment,alpha),1.);
       }`));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Ink program unavailable');

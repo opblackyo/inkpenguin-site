@@ -47,7 +47,8 @@ try {
         bambooOpacity: getComputedStyle(document.querySelector('.corner--bl')).opacity,
       });
     })));
-    assert.equal(initial.corner[3], 0, 'no whole-page wash at the start');
+    assert.equal(initial.corner[3], 255);
+    assert.ok(target === 'dark' ? initial.corner[0] > 230 : initial.corner[0] < 40, 'untouched corners retain the old background');
     assert.equal(initial.center[3], 255, 'ink starts at the center');
     assert.ok(target === 'dark' ? initial.center[0] < 40 : initial.center[0] > 230);
     assert.equal(initial.pointerEvents, 'none');
@@ -119,6 +120,18 @@ try {
     await page.waitForFunction(() => !document.documentElement.classList.contains('theme-ink-active'));
   }
 
+  // The About divider must not wait for cleanup to acquire the new ink color.
+  await page.locator('#about').evaluate(element => scrollTo({ top: element.offsetTop - 100, behavior: 'instant' }));
+  await page.waitForTimeout(1800);
+  for (const target of ['dark', 'light']) {
+    await page.evaluate(() => document.querySelector('#themeToggle').click());
+    const stroke = await page.locator('.brush-line').evaluate(element => getComputedStyle(element).stroke);
+    assert.equal(stroke, target === 'dark' ? 'rgb(201, 167, 101)' : 'rgb(22, 19, 15)');
+    assert.ok(await page.evaluate(() => document.documentElement.classList.contains('theme-ink-active')));
+    await page.waitForFunction(() => !document.documentElement.classList.contains('theme-ink-active'));
+  }
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+
   // Real scrolling must update underneath the live background animation.
   await page.evaluate(() => document.querySelector('#themeToggle').click());
   await page.waitForTimeout(100);
@@ -165,7 +178,8 @@ try {
   assert.equal(await card.locator('.wc-ink').evaluate(element => getComputedStyle(element).opacity), '1');
   await page.screenshot({ path: new URL('works.png', output).pathname.replace(/^\/(?=[A-Z]:)/, '') });
   await card.click();
-  assert.ok(await page.locator('.site-status').isVisible());
+  await page.waitForURL('**/projects/pa-sop/');
+  assert.equal(await page.locator('h1').textContent(), 'PA-SOP');
   await page.close();
 
   for (const width of [320, 390, 768]) {

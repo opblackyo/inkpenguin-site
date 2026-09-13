@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/ink-field.test.js",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:transition": "node tests/transition-regression.mjs",
+    "test:portfolio": "node tests/portfolio.mjs"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
